@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>ALMAS LUXRY | باك 4</title>
+
+  <style>
+    :root{
+      --bg0:#05050a; --bg1:#070710;
+      --card:rgba(255,255,255,.055); --card2:rgba(255,255,255,.035);
+      --border:rgba(255,255,255,.12);
+      --text:#f6f6fa; --muted:#adb0c2;
+
+      --r1:#8B0000; --r2:#FF2E63; --r3:#FF4DA6;
+      --accent: linear-gradient(135deg, rgba(139,0,0,.95), rgba(255,46,99,.92), rgba(255,77,166,.55));
+      --shadow: 0 22px 70px rgba(0,0,0,.58);
+      --glow: 0 0 28px rgba(255,46,99,.22);
+      --r:22px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial;
+      color:var(--text);
+      background:
+        radial-gradient(1100px 780px at 85% -10%, rgba(255,46,99,.12), transparent 55%),
+        radial-gradient(900px 640px at 0% 0%, rgba(139,0,0,.10), transparent 58%),
+        linear-gradient(180deg, var(--bg0), var(--bg1));
+      overflow-x:hidden;
+    }
+    .fx{position:fixed; inset:0; pointer-events:none; z-index:-1;}
+    .fx::before{
+      content:""; position:absolute; inset:-280px;
+      background:
+        radial-gradient(860px 620px at 12% 25%, rgba(139,0,0,.24), transparent 62%),
+        radial-gradient(820px 580px at 90% 20%, rgba(255,46,99,.18), transparent 62%),
+        radial-gradient(900px 680px at 55% 92%, rgba(255,77,166,.10), transparent 65%);
+      filter: blur(44px);
+      opacity:.95;
+      animation: fogMove 16s ease-in-out infinite alternate;
+    }
+    @keyframes fogMove{
+      from{transform:translate(-26px,-18px) scale(1)}
+      to{transform:translate(30px,22px) scale(1.08)}
+    }
+
+    .wrap{max-width:1100px;margin:18px auto;padding:0 16px 110px;}
+    .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+    .brand{
+      display:flex;gap:12px;align-items:center;
+      padding:12px 14px;border:1px solid var(--border);border-radius:999px;
+      background:linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.03));
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+    .brand b{display:block;letter-spacing:.6px}
+    .brand small{display:block;color:var(--muted);margin-top:2px}
+
+    .pill{border:1px solid var(--border);background:rgba(0,0,0,.18);padding:10px 12px;border-radius:999px;color:var(--muted);font-size:12px}
+    .priceTag{background:rgba(255,46,99,.10);border-color:rgba(255,46,99,.25);box-shadow:var(--glow);color:var(--text)}
+
+    .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:14px;align-items:start}
+    @media (max-width:980px){.grid{grid-template-columns:1fr}}
+
+    .card{
+      border:1px solid var(--border);
+      border-radius:var(--r);
+      background:linear-gradient(180deg,var(--card), var(--card2));
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      backdrop-filter: blur(12px);
+    }
+    .pad{padding:16px}
+
+    /* gallery */
+    .hero{padding:14px;display:grid;grid-template-columns: 1fr;gap:12px;}
+    .stage{
+      border:1px solid rgba(255,255,255,.10);
+      border-radius:18px;
+      background:rgba(0,0,0,.22);
+      overflow:hidden;
+      aspect-ratio: 4/5;
+      position:relative;
+    }
+    .stage img{
+      width:100%;height:100%;object-fit:cover;
+      transform:scale(1.03);
+      transition: transform .8s ease, opacity .25s ease;
+      opacity:1;
+    }
+    .stage:hover img{transform:scale(1.10)}
+    .stage .label{
+      position:absolute; left:12px; bottom:12px;
+      padding:10px 12px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(0,0,0,.28);
+      backdrop-filter: blur(10px);
+      font-size:12px;
+      color:var(--text);
+      box-shadow:0 14px 34px rgba(0,0,0,.35);
+    }
+    .thumbs{display:flex; gap:10px; overflow:auto; padding-bottom:2px; scrollbar-width: thin;}
+    .thumb{
+      border:none; cursor:pointer; padding:0;
+      width:70px; height:70px; flex:0 0 auto;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(0,0,0,.18);
+      overflow:hidden;
+      box-shadow: 0 14px 30px rgba(0,0,0,.35);
+      position:relative;
+    }
+    .thumb img{width:100%;height:100%;object-fit:cover;opacity:.85;transition:.2s}
+    .thumb.active{border-color: rgba(255,46,99,.55); box-shadow: var(--glow), 0 14px 30px rgba(0,0,0,.35)}
+    .thumb.active img{opacity:1; transform:scale(1.02)}
+
+    /* types (smaller) */
+    h1{margin:0;font-size:18px}
+    .sub{margin:8px 0 0;color:var(--muted);font-size:13px;line-height:1.8}
+
+    .bundleHead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px}
+
+    .types{margin-top:12px;display:grid;grid-template-columns:1fr;gap:8px}
+    .typeCard{
+      border:1px solid rgba(255,255,255,.11);
+      background:rgba(0,0,0,.16);
+      border-radius:16px;
+      padding:10px;
+      position:relative;
+      overflow:hidden;
+    }
+    .typeCard::before{
+      content:"";
+      position:absolute; inset:-1px;
+      background: radial-gradient(520px 240px at 10% 10%, rgba(255,46,99,.10), transparent 60%);
+      pointer-events:none;
+      opacity:.9;
+    }
+    .typeTop{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+    .typeName{font-weight:1000; font-size:13px}
+    .picked{
+      font-size:11px;color:var(--muted);
+      padding:7px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.12);
+      background:rgba(0,0,0,.18);
+    }
+    .swatches{position:relative;display:flex;flex-wrap:wrap;gap:8px}
+    .sw{
+      width:32px;height:32px;border-radius:999px;
+      border:1px solid rgba(255,255,255,.16);
+      background:var(--c,#fff);
+      cursor:pointer;
+      position:relative;
+      box-shadow: 0 10px 22px rgba(0,0,0,.35);
+      transition: transform .15s ease, box-shadow .2s ease, border .2s ease;
+    }
+    .sw:hover{transform:translateY(-1px);border-color:rgba(255,46,99,.28)}
+    .sw.active{border-color:rgba(255,46,99,.72);box-shadow:0 18px 35px rgba(255,46,99,.14)}
+    .sw.active::after{
+      content:""; position:absolute; inset:9px; border-radius:999px;
+      border:2px solid rgba(255,255,255,.92);
+      box-shadow:0 0 14px rgba(255,46,99,.45);
+    }
+
+    /* form */
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    @media (max-width:680px){.row{grid-template-columns:1fr}}
+    label{display:block;color:var(--muted);font-size:12px;margin:10px 0 6px}
+    input,select{
+      width:100%;
+      padding:12px 12px;
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(0,0,0,.22);
+      color:var(--text);
+      outline:none;
+    }
+    input:focus,select:focus{
+      border-color: rgba(255,46,99,.70);
+      box-shadow: 0 0 0 4px rgba(255,46,99,.14);
+    }
+
+    .warn{
+      display:none;
+      margin-top:12px;
+      padding:10px 12px;
+      border-radius:18px;
+      border:1px solid rgba(255,176,32,.35);
+      background:rgba(255,176,32,.12);
+      color:#ffe4b4;
+      font-size:13px;
+    }
+
+    /* Floating CTA */
+    .floatCta{
+      position:fixed;
+      left:16px;
+      bottom:16px;
+      z-index:60;
+      border:none;
+      cursor:pointer;
+      padding:14px 16px;
+      border-radius:18px;
+      font-weight:1100;
+      color:white;
+      background: var(--accent);
+      box-shadow:
+        0 22px 60px rgba(255,46,99,.28),
+        var(--glow);
+      display:flex;
+      align-items:center;
+      gap:10px;
+      transform: translateZ(0);
+      animation: pulse 1.7s ease-in-out infinite;
+    }
+    .floatCta:active{transform:scale(.98)}
+    .floatCta .dot{
+      width:10px;height:10px;border-radius:99px;
+      background:rgba(255,46,99,.95);
+      box-shadow:0 0 18px rgba(255,46,99,.9);
+    }
+    @keyframes pulse{
+      0%,100%{transform:translateY(0); filter:brightness(1)}
+      50%{transform:translateY(-3px); filter:brightness(1.08)}
+    }
+    @media (max-width:520px){
+      .floatCta{left:12px; right:12px; bottom:12px; justify-content:center;}
+    }
+
+    .sectionTitle{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      flex-wrap:wrap;
+      margin:0;
+    }
+    .tiny{font-size:12px;color:var(--muted)}
+  </style>
+</head>
+
+<body>
+  <div class="fx"></div>
+
+  <button class="floatCta" id="floatCta" type="button">
+    <span class="dot"></span>
+    <span>إتمام الطلب الآن</span>
+    <span style="opacity:.85">›</span>
+  </button>
+
+  <div class="wrap">
+    <div class="top">
+      <div class="brand">
+        <div>
+          <b>ALMAS LUXRY</b>
+          <small>باك باحسن تخفيض في الجزائر </small>
+        </div>
+      </div>
+
+      <div class="pill" id="progressPill">تم الاختيار: 0/4</div>
+      <div class="pill priceTag">سعر الباك: <b id="bundlePrice">—</b></div>
+    </div>
+
+    <div class="grid">
+      <!-- LEFT: preview -->
+      <section class="card" id="previewSection">
+        <div class="hero">
+          <div class="stage">
+            <img id="stageImg" alt="عرض المنتج" />
+            <div class="label" id="stageLabel">—</div>
+          </div>
+          <div class="thumbs" id="thumbs"></div>
+        </div>
+      </section>
+
+      <!-- RIGHT -->
+      <section class="card">
+        <div class="pad">
+          <h1 class="sectionTitle" id="chooseSection">
+            <span>اختاري لونا من كل نوع يعجبك </span>
+            <span class="tiny">لازم 4/4</span>
+          </h1>
+          <p class="sub">اختاري لون لكل نوع. المعاينة على اليسار تتبدّل حسب اختيارك.</p>
+
+          <div class="bundleHead">
+            <div class="pill">🔥 عرض محدود</div>
+            <div class="pill">🚚 توصيل لكل الجزائر</div>
+          </div>
+
+          <div class="types" id="types"></div>
+
+          <hr style="border:none;border-top:1px solid rgba(255,255,255,.08);margin:14px 0">
+
+          <h1 class="sectionTitle" id="infoSection">
+            <span> املئي معلوماتك</span>
+            <span class="tiny">ثم اطلبي</span>
+          </h1>
+
+          <div class="row">
+            <div>
+              <label>الاسم *</label>
+              <input id="firstName" placeholder="مثال: سارة" />
+            </div>
+            <div>
+              <label>اللقب *</label>
+              <input id="lastName" placeholder="مثال: بن عمر" />
+            </div>
+          </div>
+
+          <label>رقم الهاتف *</label>
+          <input id="phone" placeholder="مثال: 0550000000" inputmode="tel" />
+
+          <div class="row">
+            <div>
+              <label>الولاية *</label>
+              <select id="state"></select>
+            </div>
+            <div>
+              <label>البلدية *</label>
+              <input id="city" placeholder="اكتبي البلدية" />
+            </div>
+          </div>
+
+          <div class="warn" id="warnBox"></div>
+
+          <button class="pill priceTag" id="orderBtn" type="button"
+            style="margin-top:14px;width:100%;border-radius:18px;border:none;padding:14px 14px;font-weight:1100;cursor:pointer;background:var(--accent);color:#fff;box-shadow:0 22px 55px rgba(255,46,99,.22), var(--glow);">
+            إتمام الطلب عبر واتساب
+          </button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+<script>
+  const WHATSAPP_NUMBER = "213664610330";
+  const BUNDLE_PRICE = "6500 دج";
+
+  // افتراض: jpg — إذا png بدّل الامتداد
+  const TYPES = [
+    {
+      id:"T1",
+      name:"النوع 1",
+      colors:[
+        {name:"أسود",      hex:"#0b0b10", img:"assets/raw/649341772_1517945276567956_599349071811863641_n.jpg"},
+        {name:"عنابي",     hex:"#7f1d1d", img:"assets/raw/668531373_4045638955734321_2944516975909271222_n.jpg"},
+        {name:"أحمر فاتح", hex:"#ef4444", img:"assets/raw/672625911_2118818758896203_6783098234935839662_n.jpg"},
+        {name:"أبيض",      hex:"#f5f5f7", img:"assets/raw/668534794_1804363080536703_864836283977623048_n.jpg"},
+        {name:"وردي",      hex:"#ff4da6", img:"assets/raw/671640102_926445780366177_5364441315541929651_n.jpg"},
+      ]
+    },
+    {
+      id:"T2",
+      name:"النوع 2",
+      colors:[
+        {name:"أزرق فاتح", hex:"#60a5fa", img:"assets/raw/670338746_2004596280935376_8386102932727378129_n.jpg"},
+        {name:"أزرق غامق", hex:"#1d4ed8", img:"assets/raw/670362470_981332990926719_7461061098398981297_n.jpg"},
+        {name:"أزرق فخم",  hex:"#0b1b3a", img:"assets/raw/673501225_960380419877371_310057682627573656_n.jpg"},
+        {name:"أخضر",      hex:"#0f766e", img:"assets/raw/669587126_1982114865718793_2193591356739827467_n.jpg"},
+      ]
+    },
+    {
+      id:"T3",
+      name:"النوع 3",
+      colors:[
+        {name:"موف",       hex:"#a78bfa", img:"assets/raw/668519362_1513561303731890_3144424677073647823_n.jpg"},
+        {name:"أحمر فاتح", hex:"#ef4444", img:"assets/raw/670837286_1593094231792692_2124276601823968261_n.jpg"},
+        {name:"أحمر غامق", hex:"#8b0000", img:"assets/raw/670004883_26921996044090578_3518980115382674524_n.jpg"},
+        {name:"وردي",      hex:"#ff4da6", img:"assets/raw/672705371_948970877887621_7696338385335253433_n.jpg"},
+        {name:"أزرق",      hex:"#2563eb", img:"assets/raw/668977018_2238455800258384_1483117608576427022_n.jpg"},
+      ]
+    },
+    {
+      id:"T4",
+      name:"النوع 4",
+      colors:[
+        {name:"أزرق غامق", hex:"#1d4ed8", img:"assets/raw/668553634_946380881469050_5541066386329120047_n.jpg"},
+        {name:"أبيض",      hex:"#f5f5f7", img:"assets/raw/668548693_970066668713598_558151293808228899_n.jpg"},
+        {name:"أسود",      hex:"#0b0b10", img:"assets/raw/669049413_1609815073468034_3821015511649307717_n.jpg"},
+        {name:"أحمر غامق", hex:"#8b0000", img:"assets/raw/649972074_1608233173808878_3829860907730483825_n.jpg"},
+        {name:"وردي",      hex:"#ff4da6", img:"assets/raw/672705371_1723418225483704_7593677753695425192_n.jpg"},
+        {name:"موف",       hex:"#a78bfa", img:"assets/raw/649972074_1608233173808878_38298609077304838225_n.jpg"},
+      ]
+    }
+  ];
+
+  const ALGERIA_STATES = [
+    "أدرار","الشلف","الأغواط","أم البواقي","باتنة","بجاية","بسكرة","بشار","البليدة","البويرة","تمنراست","تبسة","تلمسان","تيارت","تيزي وزو","الجزائر","الجلفة","جيجل","سطيف","سعيدة","سكيكدة","سيدي بلعباس","عنابة","قالمة","قسنطينة","المدية","مستغانم","المسيلة","معسكر","ورقلة","وهران","البيض","إليزي","برج بوعريريج","بومرداس","الطارف","تندوف","تيسمسيلت","الوادي","خنشلة","سوق أهراس","تيبازة","ميلة","عين الدفلى","النعامة","عين تموشنت","غرداية","غليزان","تيميمون","برج باجي مختار","أولاد جلال","بني عباس","إن صالح","إن قزام","تقرت","جانت","المغير","المنيعة"
+  ];
+
+  const el = (id)=>document.getElementById(id);
+  const clean = (s)=>String(s||"").trim();
+
+  const picked = {};
+  let currentPreview = null;
+
+  function setWarn(msg){
+    const box = el("warnBox");
+    if(!msg){ box.style.display="none"; box.textContent=""; return; }
+    box.style.display="block";
+    box.textContent = msg;
+  }
+
+  function updateProgress(){
+    el("progressPill").textContent = `تم الاختيار: ${Object.keys(picked).length}/4`;
+  }
+
+  function setStage(preview){
+    currentPreview = preview;
+    const img = el("stageImg");
+    const label = el("stageLabel");
+    img.style.opacity = "0";
+    setTimeout(()=>{
+      img.src = preview.img;
+      label.textContent = `${preview.typeName} • ${preview.colorName}`;
+      img.onload = ()=> img.style.opacity = "1";
+      img.onerror = ()=> {
+        img.style.opacity = "1";
+        setWarn("⚠️ صورة لم تُحمّل. تحقق من المسار والامتداد (jpg/png) وأن الصفحة تعمل عبر Live Server.");
+      };
+    }, 120);
+  }
+
+  function renderThumbs(allImages){
+    const box = el("thumbs");
+    box.innerHTML = "";
+    allImages.forEach((p, idx)=>{
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "thumb" + (idx===0 ? " active":"");
+      b.innerHTML = `<img alt="" src="${p.img}">`;
+      b.addEventListener("click", ()=>{
+        [...box.querySelectorAll(".thumb")].forEach(x=>x.classList.remove("active"));
+        b.classList.add("active");
+        setStage(p);
+      });
+      box.appendChild(b);
+    });
+  }
+
+  function renderTypes(){
+    const box = el("types");
+    box.innerHTML = "";
+
+    TYPES.forEach(type=>{
+      const card = document.createElement("div");
+      card.className = "typeCard";
+
+      const top = document.createElement("div");
+      top.className = "typeTop";
+      top.innerHTML = `
+        <div class="typeName">${type.name}</div>
+        <div class="picked" id="picked_${type.id}">لم يتم الاختيار</div>
+      `;
+
+      const swatches = document.createElement("div");
+      swatches.className = "swatches";
+
+      type.colors.forEach(c=>{
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "sw";
+        b.style.setProperty("--c", c.hex);
+        b.title = c.name;
+
+        b.addEventListener("click", ()=>{
+          [...swatches.querySelectorAll(".sw")].forEach(x=>x.classList.remove("active"));
+          b.classList.add("active");
+
+          picked[type.id] = { colorName: c.name, img: c.img, typeName: type.name };
+          document.getElementById(`picked_${type.id}`).textContent = `✅ ${c.name}`;
+          updateProgress();
+          setWarn("");
+
+          setStage({ typeId:type.id, typeName:type.name, colorName:c.name, img:c.img });
+          const imgs = type.colors.map(x=>({typeId:type.id, typeName:type.name, colorName:x.name, img:x.img}));
+          renderThumbs(imgs);
+        });
+
+        swatches.appendChild(b);
+      });
+
+      card.appendChild(top);
+      card.appendChild(swatches);
+      box.appendChild(card);
+    });
+
+    updateProgress();
+  }
+
+  // states + price
+  el("state").innerHTML = `<option value="">اختر الولاية</option>` + ALGERIA_STATES.map(s=>`<option>${s}</option>`).join("");
+  el("bundlePrice").textContent = BUNDLE_PRICE;
+
+  // init preview
+  renderTypes();
+  const first = TYPES[0].colors[0];
+  setStage({typeId:TYPES[0].id, typeName:TYPES[0].name, colorName:first.name, img:first.img});
+  renderThumbs(TYPES[0].colors.map(x=>({typeId:TYPES[0].id, typeName:TYPES[0].name, colorName:x.name, img:x.img})));
+
+  function validateAll(){
+    const firstName = clean(el("firstName").value);
+    const lastName  = clean(el("lastName").value);
+    const phone     = clean(el("phone").value);
+    const state     = clean(el("state").value);
+    const city      = clean(el("city").value);
+
+    if(Object.keys(picked).length !== 4) return {ok:false, msg:"اختاري لون لكل نوع (4/4).", scroll:"#chooseSection"};
+    if(!firstName) return {ok:false, msg:"الاسم مطلوب.", scroll:"#infoSection"};
+    if(!lastName)  return {ok:false, msg:"اللقب مطلوب.", scroll:"#infoSection"};
+    if(!phone)     return {ok:false, msg:"رقم الهاتف مطلوب.", scroll:"#infoSection"};
+    if(!state)     return {ok:false, msg:"الولاية مطلوبة.", scroll:"#infoSection"};
+    if(!city)      return {ok:false, msg:"البلدية مطلوبة.", scroll:"#infoSection"};
+    return {ok:true};
+  }
+
+  function orderNow(){
+    const v = validateAll();
+    if(!v.ok){
+      setWarn(v.msg);
+      document.querySelector(v.scroll)?.scrollIntoView({behavior:"smooth", block:"start"});
+      return;
+    }
+
+    setWarn("");
+
+    const firstName = clean(el("firstName").value);
+    const lastName  = clean(el("lastName").value);
+    const phone     = clean(el("phone").value);
+    const state     = clean(el("state").value);
+    const city      = clean(el("city").value);
+
+    const lines = TYPES.map(t=>{
+      const p = picked[t.id];
+      return `- ${t.name}: ${p?.colorName || "—"}`;
+    }).join("\n");
+
+    const msg =
+`طلب جديد ✅
+المتجر: ALMAS LUXRY
+—
+عرض: باك 4
+السعر: ${BUNDLE_PRICE}
+—
+الاختيارات:
+${lines}
+—
+الاسم: ${firstName} ${lastName}
+الهاتف: ${phone}
+الولاية: ${state}
+البلدية: ${city}`;
+
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+  }
+
+  el("orderBtn").addEventListener("click", orderNow);
+  el("floatCta").addEventListener("click", orderNow);
+</script>
+</body>
+</html>
